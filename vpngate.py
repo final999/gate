@@ -460,8 +460,11 @@ EDGE_HOSTS = [
     h.strip()
     for h in os.environ.get(
         "EDGE_HOSTS",
-        "cf.qq.ms:443,hitcon.org:443,crinacle.com:443,worldvectorlogo.com:443,"
-        "cdn.violet.vin:443,www.whatismyip.com:443,hashi.sbs:443",
+#        "cf.qq.ms:443,hitcon.org:443,crinacle.com:443,worldvectorlogo.com:443,"
+#        "cdn.violet.vin:443,www.whatismyip.com:443,hashi.sbs:443",
+         "cf1.danfeng.eu.org:443,cf2.danfeng.eu.org:443,cf3.danfeng.eu.org:443,cf4.danfeng.eu.org:443,"
+         "cf5.danfeng.eu.org:443,cf6.danfeng.eu.org:443,cf7.danfeng.eu.org:443",
+
     ).split(",")
     if h.strip()
 ]
