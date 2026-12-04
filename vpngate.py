@@ -524,8 +524,8 @@ def build_hosts_text(data):
 
 
 # edgetunnel 完整订阅 (vless://) 配置
-EDT_UUID = os.environ.get("EDT_UUID", "b993610f-805d-4670-bb01-bea92e963486")
-EDT_DOMAIN = os.environ.get("EDT_DOMAIN", "chk2.dnshe111.us.ci")
+EDT_UUID = os.environ.get("EDT_UUID", "aa29ee9e-130a-4feb-bc66-c85c64721973")
+EDT_DOMAIN = os.environ.get("EDT_DOMAIN", "zhangfl0212-ac.0501888.dpdns.org")
 EDT_FINGERPRINT = os.environ.get("EDT_FINGERPRINT", "chrome")
 SUB_URL = os.environ.get("SUB_URL", "https://jerylihub.github.io/gate/sub.txt")
 
