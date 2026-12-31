@@ -468,10 +468,10 @@ EDGE_HOSTS = [
     if h.strip()
 ]
 
-NODES_URL = os.environ.get("NODES_URL", "https://final999.github.io/gate/nodes.txt")
+HOSTS_URL = os.environ.get("HOSTS_URL", "https://final999.github.io/gate/hosts.txt")
 
 
-def build_nodes_text(data):
+def build_hosts_text(data):
     """生成可直接粘贴到 edgetunnel 后台「自定义优选IP」框的清单。
     每行 = 入口地址#名字$sstp://... ; 名字固定, 底下 SSTP 节点每 30 分钟自动换。"""
     countries = data["countries"]
@@ -481,7 +481,7 @@ def build_nodes_text(data):
     lines = [
         "# edgetunnel「自定义优选IP」清单 (整段复制, 追加到后台现有内容后面)",
         f"# 自动更新: {data['generated_at']} (每 30 分钟重新检测)",
-        f"# 固定地址: {NODES_URL}",
+        f"# 固定地址: {HOSTS_URL}",
         "# 每行 = 入口地址#名字$sstp://vpn:vpn@节点:端口",
         "# 入口用 7 个实测可用优选域名循环分配",
         "# 名字 = 国家-住宅/机房-编号, 直接区分住宅与机房",
@@ -630,15 +630,15 @@ def write_outputs(data):
         f.write(build_chains_text(data))
 
     # 可直接粘贴进后台「自定义优选IP」框的清单 (入口地址#名字$sstp://...)
-    nodes_path = os.path.join(PUBLIC_DIR, "nodes.txt")
-    with open(nodes_path, "w", encoding="utf-8") as f:
-        f.write(build_nodes_text(data))
+    hosts_path = os.path.join(PUBLIC_DIR, "hosts.txt")
+    with open(hosts_path, "w", encoding="utf-8") as f:
+        f.write(build_hosts_text(data))
 
     # 完整 vless:// 订阅 (填进后台「订阅链接」URL, 客户端自动轮换)
     sub_path = os.path.join(PUBLIC_DIR, "sub.txt")
     with open(sub_path, "w", encoding="utf-8") as f:
         f.write(build_sub_text(data))
-    return data_path, html_path, chains_path, nodes_path, sub_path
+    return data_path, html_path, chains_path, hosts_path, sub_path
 
 
 # ---------------------------------------------------------------------------
@@ -690,11 +690,11 @@ def main():
     log("RESULT", f"可用节点: {len(success)}")
     log("RESULT", f"国家数量: {data['stats']['countries']}")
 
-    data_path, html_path, chains_path, nodes_path, sub_path = write_outputs(data)
+    data_path, html_path, chains_path, hosts_path, sub_path = write_outputs(data)
     log("WEBSITE", f"生成 {os.path.relpath(data_path, REPO_DIR)}")
     log("WEBSITE", f"生成 {os.path.relpath(html_path, REPO_DIR)}")
     log("WEBSITE", f"生成 {os.path.relpath(chains_path, REPO_DIR)}")
-    log("WEBSITE", f"生成 {os.path.relpath(nodes_path, REPO_DIR)}")
+    log("WEBSITE", f"生成 {os.path.relpath(hosts_path, REPO_DIR)}")
     log("WEBSITE", f"生成 {os.path.relpath(sub_path, REPO_DIR)}")
     log("WEBSITE", "完成 (GitHub Pages 部署由 workflow 执行)")
 
