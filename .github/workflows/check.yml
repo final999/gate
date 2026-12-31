@@ -70,5 +70,10 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
+      continue-on-error: true
       - name: Show site URL
         run: 'echo "site: https://仓库用户名.github.io/gate/ (deploy outcome: ${{ steps.deployment.outcome }})"'
+- name: Retry deploy to GitHub Pages
+  if: steps.deployment.outcome == 'failure'
+  uses: actions/deploy-pages@v5
+  
